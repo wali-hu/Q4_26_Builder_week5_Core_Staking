@@ -1,0 +1,159 @@
+   Compiling core-staking v0.1.0 (/home/abdullah/turbin3-q4-2026/assignments/week5-core-staking/core-staking/programs/core-staking)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 30s
+     Running unittests src/lib.rs (target/debug/deps/core_staking-0f4d3dceb8bcbbb2)
+
+running 1 test
+test test_id ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/oracle.rs (target/debug/deps/oracle-eaf0a1c028028ea1)
+
+running 15 tests
+test r10_crank_at_0901_opens_transfers_and_pays_the_reward ... ok
+test r10_crank_at_1702_closes_transfers_and_pays_the_reward ... ok
+test r10_crank_at_noon_when_already_open_changes_nothing_and_pays_nothing ... ok
+test r10_no_payout_when_the_vault_would_drop_below_rent_exempt ... ok
+test r10_second_crank_right_after_a_paid_one_gets_nothing ... ok
+test r10_stale_state_fixed_outside_the_window_pays_nothing ... ok
+test r11_direct_core_transfer_without_the_oracle_account_fails ... direct transfer without oracle: InstructionError(0, Custom(34))
+ok
+test r11_staked_nft_cannot_be_transferred_even_inside_hours ... ok
+test r11_task1_flows_still_work_with_the_oracle_inside_and_outside_hours ... ok
+test r11_transfer_inside_hours_succeeds ... transfer_nft compute units: 16226
+ok
+test r11_transfer_outside_hours_is_rejected_by_core ... transfer outside hours: InstructionError(0, Custom(9))
+ok
+test r9_init_oracle_adds_transfer_oracle_adapter_and_state_for_the_hour ... ok
+test r9_init_oracle_inside_hours_starts_with_pass ... ok
+test r9_non_admin_cannot_init_oracle_fails_has_one ... ok
+test r9_second_init_oracle_fails ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.02s
+
+     Running tests/oracle_verify.rs (target/debug/deps/oracle_verify-90f0a45fbe2997b0)
+
+running 22 tests
+test ov_adapter_checks_transfer_only_with_can_reject_and_update_authority ... ok
+test ov_admin_cannot_remove_the_oracle_directly_through_core ... admin removes oracle: InstructionError(0, Custom(9))
+ok
+test ov_close_edge_1659_59_open_1700_00_closed ... ok
+test ov_crank_at_1702_after_a_full_open_day_closes_and_pays ... ok
+test ov_crank_on_a_collection_without_oracle_fails ... ok
+test ov_crank_with_another_collections_vault_fails_seeds ... ok
+test ov_direct_transfer_without_oracle_is_core_missing_account_34 ... ok
+test ov_empty_cranker_wallet_below_rent_is_not_paid_and_crank_still_succeeds ... ok
+test ov_every_task1_flow_works_inside_and_outside_hours ... ok
+test ov_last_second_of_window_pays_first_second_after_does_not ... ok
+test ov_many_crankers_in_one_window_only_the_first_is_paid ... ok
+test ov_non_owner_cannot_move_someone_elses_nft_inside_hours ... ok
+test ov_one_second_before_open_nothing_changes ... ok
+test ov_open_edge_0900_00_pays_and_opens ... ok
+test ov_outside_hours_rejection_is_core_invalid_authority_9 ... ok
+test ov_rewards_follow_the_clock_over_two_days ... ok
+test ov_second_init_oracle_fails_already_in_use ... ok
+test ov_staked_transfer_inside_hours_is_rejected_by_the_freeze_9 ... ok
+test ov_stale_pass_state_still_lets_transfers_through_until_cranked ... ok
+test ov_transfer_reopens_after_close_then_open_again ... ok
+test ov_transfer_with_another_collections_oracle_fails_seeds ... ok
+test ov_vault_funding_below_rent_fails_6011 ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.49s
+
+     Running tests/staking.rs (target/debug/deps/staking-eefd0aa31f94421e)
+
+running 35 tests
+test r1_initialize_creates_collection_counter_config_and_mint ... ok
+test r1_initialize_twice_for_same_collection_fails ... second initialize error: InstructionError(0, Custom(0))
+ok
+test r2_admin_mints_asset_into_collection_for_user ... ok
+test r2_non_admin_cannot_mint_fails_has_one ... ok
+test r3_asset_from_another_collection_fails_invalid_collection ... ok
+test r3_double_stake_fails_already_staked ... ok
+test r3_new_owner_can_stake_after_unstake_and_transfer ... ok
+test r3_non_owner_cannot_stake_fails_invalid_owner ... ok
+test r3_stake_adds_attributes_freeze_and_burn_delegate_and_counts ... stake compute units: 76617
+ok
+test r3_staked_asset_cannot_be_transferred_directly ... ok
+test r3_wrong_collection_account_fails_invalid_collection ... ok
+test r4_claim_after_3_5_days_pays_30_and_keeps_asset_staked_and_frozen ... claim_rewards compute units: 77305
+ok
+test r4_claim_after_unstake_fails_not_staked ... ok
+test r4_claim_before_one_full_day_fails_nothing_to_claim ... ok
+test r4_claim_on_never_staked_asset_fails_not_staked ... ok
+test r4_claim_with_wrong_collection_fails_invalid_collection ... ok
+test r4_double_claim_fails_nothing_to_claim ... ok
+test r4_leftover_half_day_carries_over_to_next_claim ... ok
+test r4_non_owner_claim_fails_invalid_owner ... ok
+test r5_non_owner_unstake_fails_invalid_owner ... ok
+test r5_unstake_after_freeze_period_pays_removes_plugins_and_decrements ... unstake compute units: 143340
+ok
+test r5_unstake_before_freeze_period_fails ... ok
+test r5_unstake_twice_fails_not_staked ... ok
+test r6_after_burn_claim_unstake_and_burn_all_fail_invalid_asset ... ok
+test r6_burn_pays_pending_plus_bonus_and_destroys_asset ... burn_staked_nft compute units: 100844
+ok
+test r6_burn_unstaked_asset_fails_not_staked ... ok
+test r6_non_owner_burn_fails_invalid_owner ... ok
+test r7_counter_equals_number_of_staked_assets ... ok
+test r7_counter_helper_never_goes_below_zero ... ok
+test r7_counter_is_zero_after_initialize ... ok
+test r7_only_the_pda_can_change_the_counter ... admin direct update error: InstructionError(0, Custom(9))
+user direct update error: InstructionError(0, Custom(9))
+ok
+test r7_staking_in_one_collection_leaves_another_counter_untouched ... ok
+test r8_config_of_another_collection_fails_constraint_seeds ... ok
+test r8_fake_core_program_fails_constraint_address ... ok
+test r8_reward_mint_of_another_collection_fails_constraint_seeds ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.38s
+
+     Running tests/verify.rs (target/debug/deps/verify-2a1f03316335a083)
+
+running 27 tests
+test v_admin_cannot_edit_a_users_staking_attributes_either ... ok
+test v_burn_bonus_overflow_fails_overflow ... ok
+test v_burn_refunds_the_asset_rent_to_the_owner ... asset lamports 4068240 -> 2397840, refund 1670400
+ok
+test v_clock_before_last_claimed_fails_invalid_attribute ... ok
+test v_collection_passed_as_asset_fails_invalid_asset ... ok
+test v_config_of_another_collection_is_rejected_by_every_instruction ... ok
+test v_direct_counter_update_fails_with_core_invalid_authority ... ok
+test v_direct_transfer_of_staked_asset_fails_with_core_frozen_rejection ... direct transfer while staked: InstructionError(0, Custom(9))
+ok
+test v_fake_core_program_is_rejected_by_every_instruction ... ok
+test v_fake_update_authority_fails_constraint_seeds ... ok
+test v_invariant_counter_and_rewards_match_a_model ... ok
+test v_long_name_and_uri_fit_and_counter_grows_past_one_digit ... max stake CU over 11 stakes: 80087
+ok
+test v_max_freeze_period_does_not_overflow ... ok
+test v_non_core_account_as_asset_fails_invalid_asset ... ok
+test v_owner_cannot_burn_a_staked_asset_directly ... owner direct burn: InstructionError(0, Custom(9))
+ok
+test v_owner_cannot_forge_staked_at_to_earn_more ... owner forge attributes: InstructionError(0, Custom(26))
+ok
+test v_owner_cannot_remove_or_revoke_the_freeze_while_staked ... owner remove: InstructionError(0, Custom(9))
+owner revoke: InstructionError(0, Custom(9))
+ok
+test v_owner_cannot_thaw_directly_through_core ... owner thaw: InstructionError(0, Custom(26))
+ok
+test v_owner_revoking_burn_delegate_only_blocks_burn_not_unstake ... owner revoke BurnDelegate: Ok(14144)
+ok
+test v_pre_added_own_burn_delegate_makes_stake_fail_cleanly ... ok
+test v_pre_added_own_freeze_delegate_makes_stake_fail_cleanly ... stake with pre-added FreezeDelegate: InstructionError(0, Custom(15))
+ok
+test v_reward_overflow_fails_overflow_instead_of_wrapping ... ok
+test v_rewards_go_only_to_the_signers_ata ... ok
+test v_second_initialize_fails_because_the_account_is_already_in_use ... ok
+test v_unknown_collection_without_config_fails_account_not_initialized ... ok
+test v_unstake_exactly_at_the_freeze_boundary_succeeds ... ok
+test v_user_must_sign ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.53s
+
+   Doc-tests core_staking
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
